@@ -42,10 +42,18 @@ sources:
         description: tabela de contas da banvic.
         columns:
           - name: NUM_CONTA
+<<<<<<< HEAD:models/staging/_sources.yml
             description: chave primária da tabela contas
             data_tests:
               - unique
               - not_null
+=======
+            description: chave primária tabela contas
+            data_tests:
+              - not_null
+              - unique
+              
+>>>>>>> 0e39f0d50ee1f766acf253fd86077807c4b655d5:models/staging/schema_staging/_sources.yml
 
       - name: localidades
         description: tabela de localidades da banvic.
@@ -62,3 +70,10 @@ sources:
 
       - name: transacoes
         description: tabela de transações de credito da banvic.
+        columns:
+          - name: COD_TRANSACAO
+            description: chave primária tabela transacoes
+            data_tests:
+              - unique
+              - not_null
+              

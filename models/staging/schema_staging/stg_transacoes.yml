@@ -1,0 +1,16 @@
+models:
+  - name: stg_transacoes
+    columns:
+      - name: pk_transacao
+        description: chave primária
+          
+      - name: tipo_transacao
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['crédito', 'débito']
+      
+      - name: data_transacao
+        description: data da transacão dos produtos
+
+          
