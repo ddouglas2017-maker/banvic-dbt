@@ -2,7 +2,7 @@
 # Name your project! Project names should contain only lowercase characters
 # and underscores. A good package name should reflect your organization's
 # name or the intended use of these models
-name: 'my_new_project' # <-- Name of the project.
+name: 'dbt_banvic'
 version: '1.0.0'
 config-version: 2
 
@@ -31,12 +31,39 @@ clean-targets:         # directories to be removed by `dbt clean`
 # In this example config, we tell dbt to build all models in the example/ directory
 # as tables. These settings can be overridden in the individual model files
 # using the `{{ config(...) }}` macro.
+
 models:
-  my_new_project: # <-- Name of the project. If you renamed your project you have to change this as well
+  dbt_banvic:
+    staging: 
+      +schema: staging
+      +materialized: view
+
+      # subpastas, não sendo necessário mas sendo possível se quiser #
+      schema_staging: 
+        +materialized: view
+
+    intermediate: 
+      +schema: intermediate
+      +materialized: view
+
+      # subpastas, não sendo necessário mas sendo possível se quiser #
+
+      schema_intermediate: 
+        +materialized: view
+
+    marts: 
+      +schema: marts
+      +materialized: table
+
+      # subpastas, não sendo necessário mas sendo possível se quiser #
+
+      schema_marts: 
+        +materialized: table
+
 
 
 seeds:
-  my_new_project: # <-- Name of the project. If you renamed your project you have to change this as well
+  dbt_banvic:
     banvic:
       +schema: erp_banvic
       +enabled: false
