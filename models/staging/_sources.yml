@@ -40,6 +40,13 @@ sources:
 
       - name: contas
         description: tabela de contas da banvic.
+        columns:
+          - name: NUM_CONTA
+            description: chave primária tabela contas
+            data_tests:
+              - not_null
+              - unique
+              
 
       - name: localidades
         description: tabela de localidades da banvic.
@@ -56,3 +63,10 @@ sources:
 
       - name: transacoes
         description: tabela de transações de credito da banvic.
+        columns:
+          - name: COD_TRANSACAO
+            description: chave primária tabela transacoes
+            data_tests:
+              - unique
+              - not_null
+              
