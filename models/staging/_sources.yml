@@ -40,6 +40,12 @@ sources:
 
       - name: contas
         description: tabela de contas da banvic.
+        columns:
+          - name: NUM_CONTA
+            description: chave primária da tabela contas
+            data_tests:
+              - unique
+              - not_null
 
       - name: localidades
         description: tabela de localidades da banvic.
